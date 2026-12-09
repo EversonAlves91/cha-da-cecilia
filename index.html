@@ -124,6 +124,10 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .chosen{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--field);font-size:17px}
 .chosen b{display:block;font-size:17px;margin-bottom:2px}
 .chosen a{color:var(--btn);font-weight:600}
+.req{color:var(--btn);font-weight:700}
+.opt{font-weight:500;color:var(--soft);font-size:15px}
+.req-note{text-align:left!important;margin-top:-4px!important}
+.miss select,.miss input{border-color:#c23b48!important}
 .hint{font-weight:500;font-size:15px;color:var(--soft);margin-top:-4px}
 .err{color:#c23b48;font-size:16px;margin:-6px 0 0;min-height:1em}
 .note{font-size:15px;color:var(--soft);text-align:center;margin:0}
@@ -152,16 +156,17 @@ button.btn:disabled{opacity:.6;cursor:wait}
   <p class="lead">Até 20 de dezembro · leva menos de um minuto</p>
   <div class="ok" id="ok" hidden><div class="tick">✓</div><p class="okh" id="okH">Presença confirmada!</p><p id="okTxt"></p><button class="lnk" id="again" type="button">Confirmar outra pessoa</button></div>
   <form id="f" novalidate>
-    <label class="f">Seu nome<input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria e João"></label>
+    <label class="f"><span>Seu nome <b class="req">*</b></span><input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria e João"></label>
     <fieldset class="seg">
       <legend>Você vem?</legend>
       <label><input type="radio" name="vai" value="sim" checked>Sim, vou!</label>
       <label><input type="radio" name="vai" value="nao">Não poderei ir</label>
     </fieldset>
-    <label class="f">Quantas pessoas, contando você?<input type="number" id="qtd" min="1" max="20" value="1" inputmode="numeric"></label>
-    <label class="f">Fralda que vai levar<small class="hint">Estamos precisando dos tamanhos M e G</small><select id="fr"><option value="">Escolha uma opção</option><option value="M">Fralda tamanho M</option><option value="G">Fralda tamanho G</option><option value="nao">Não vou levar fralda</option></select></label>
+    <label class="f">Quantas pessoas, contando você? <small class="opt">(opcional)</small><input type="number" id="qtd" min="1" max="20" value="1" inputmode="numeric"></label>
+    <label class="f" id="frBox"><span>Fralda que vai levar <b class="req">*</b></span><small class="hint">Estamos precisando dos tamanhos M e G</small><select id="fr"><option value="">Escolha uma opção</option><option value="M">Fralda tamanho M</option><option value="G">Fralda tamanho G</option><option value="nao">Não vou levar fralda</option></select></label>
     <div class="chosen" id="chosen"></div>
-    <label class="f">Recadinho para a Cecília (opcional)<textarea id="msg" placeholder="Um carinho para a mamãe e a bebê"></textarea></label>
+    <p class="note req-note"><b class="req">*</b> só o nome e a fralda são obrigatórios. Presente da lista e recado são opcionais.</p>
+    <label class="f">Recadinho para a Cecília <small class="opt">(opcional)</small><textarea id="msg" placeholder="Um carinho para a mamãe e a bebê"></textarea></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn" id="send" type="submit">Confirmar presença</button>
     <p class="note">Sua confirmação chega direto para nós. Não precisa baixar nada.</p>
@@ -289,7 +294,7 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
   setInterval(loadSheet, 60000);
 
   const vai = () => document.querySelector("input[name=vai]:checked").value === "sim";
-  $("f").addEventListener("change", () => { $("qtd").disabled = !vai(); });
+  $("f").addEventListener("change", () => { $("qtd").disabled = !vai(); $("fr").disabled = !vai(); document.querySelectorAll(".miss").forEach(x => x.classList.remove("miss")); if ($("err").textContent && !/internet|ativar/.test($("err").textContent)) $("err").textContent = ""; });
   const showDone = (d, fresh) => {
     const sim = d.vai;
     $("okH").textContent = sim ? "Presença confirmada!" : "Obrigada pelo carinho!";
@@ -313,7 +318,10 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
     e.preventDefault();
     if (sending) return;
     const nome = $("nome").value.trim();
+    $("nome").closest("label").classList.toggle("miss", !nome);
     if (!nome) { $("err").textContent = "Escreva seu nome para confirmar."; $("nome").focus(); return; }
+    $("frBox").classList.toggle("miss", vai() && !$("fr").value);
+    if (vai() && !$("fr").value) { $("err").textContent = "Escolha a fralda: tamanho M, tamanho G ou \"Não vou levar fralda\"."; $("fr").focus(); return; }
     const fr = $("fr").value, n = Math.max(1, Math.min(20, parseInt($("qtd").value, 10) || 1));
     const gifts = [...sel].map(id => LABEL[id]);
     const data = {
@@ -346,7 +354,7 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
   });
   $("again").addEventListener("click", () => {
     try { localStorage.removeItem("cecilia-rsvp"); } catch (e) {}
-    $("f").reset(); $("qtd").disabled = false; $("ok").hidden = true; $("f").hidden = false;
+    $("f").reset(); $("qtd").disabled = false; $("fr").disabled = false; $("send").disabled = false; $("ok").hidden = true; $("f").hidden = false;
     $("topBtn").textContent = "Confirmar presença"; $("topBtn").classList.remove("done"); $("nome").focus();
   });
   if (/^https:\/\//.test(GIFT_URL)) { $("online").href = GIFT_URL; $("online").style.display = "flex"; }
