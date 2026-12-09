@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chá de bebê da Cecília</title>
+<meta property="og:title" content="Chá de bebê da Cecília">
+<meta property="og:description" content="Sábado, 16 de janeiro de 2027, às 15h, na Chácara. Confirme sua presença até 20 de dezembro.">
+<meta name="claude:search" content="Convite digital de chá de bebê em xadrez rosa estilo piquenique, com moldura oval rendada em vermelho, um buquê de peônia, rosas e florzinhas vermelhas e o nome em letra cursiva. Mostra data, endereço com mapa, confirmação de presença pelo WhatsApp e lista de presentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Sacramento&display=swap">
+<style>
+/*
+VOICE  sweet, homemade, a picnic afternoon at the chácara
+IDEA   a lace-edged oval card laid on a pink gingham tablecloth
+PICTURE a small bouquet of pink peony, roses and red blossoms under the name; flower sprays crowning the lace
+COLOUR pink gingham ground, cream paper, strawberry red only in lace, name and small blossoms
+TYPE   Sacramento monoline script for the name, Cormorant Garamond spaced capitals
+LAYOUT the oval invitation as the first screen, then RSVP and gift list as cream cards on the same ground
+*/
+:root{color-scheme:light;--paper:#fffaf6;--card:#fffaf6;--ink:#5b4a4c;--soft:#9a8486;--title:#c9454f;--title2:#c9454f;
+--line:#efd3d7;--field:#fff5f4;--pick:#fde4e7;--btn:#c9454f;--frame:1.5px dashed #e7aab2;--ovalline:1px solid #c9454f;
+--script:'Sacramento',cursive;--script2:'Sacramento',cursive}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:18px/1.55 'Cormorant Garamond',Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background-color:#fdf1f2;background-image:linear-gradient(90deg,rgba(239,168,181,.36) 50%,transparent 50%),linear-gradient(rgba(239,168,181,.36) 50%,transparent 50%);background-size:30px 30px}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(18px,5vw,44px) 14px 48px;display:grid;gap:26px}
+.caps{text-transform:uppercase;letter-spacing:.2em;font-weight:500;margin:0}
+.card{position:relative;background:var(--card);border-radius:26px;padding:clamp(30px,7vw,46px) clamp(20px,6vw,40px);box-shadow:0 18px 40px -22px rgba(120,60,70,.35)}
+.card::before{content:"";position:absolute;inset:9px;border:var(--frame);border-radius:19px;pointer-events:none}
+h2{font:400 clamp(38px,9vw,46px)/1.05 var(--script);color:var(--title);text-align:center;margin:0 0 6px}
+.lead{text-align:center;color:var(--soft);margin:0 0 22px;font-size:17px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--btn);color:#fff;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;width:100%}
+.btn.ghost{background:rgba(255,255,255,.75);color:var(--btn);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.seg label:focus-within,summary:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<style>
+.inv{position:relative;padding:22px 6px 10px;animation:rise 1s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.oval{position:relative;z-index:1;border-radius:50%;background:var(--paper);text-align:center;display:flex;flex-direction:column;align-items:center;padding:clamp(78px,20vw,108px) 13% clamp(92px,24vw,128px);box-shadow:0 20px 44px -26px rgba(110,50,60,.45)}
+.oval::after{content:"";position:absolute;inset:9px;border-radius:50%;border:var(--ovalline);pointer-events:none}
+.oval>*:not(.lace){position:relative;z-index:1}
+.lace{position:absolute;z-index:0;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);overflow:visible}
+.k{font-size:13px;color:var(--soft);line-height:1.9}
+.addr{font-size:12.5px;letter-spacing:.12em!important;color:var(--ink);line-height:1.8;margin-top:18px!important}
+.addr a{color:inherit}
+.confirm{font:400 21px/1.2 var(--script2);color:var(--title);margin:14px 0 0;text-decoration:none}
+.acts{position:relative;z-index:2;display:grid;gap:10px;max-width:380px;margin:22px auto 0}
+.acts .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .btn.ghost{font-size:13px;min-height:44px;padding:0 10px}
+.inv{padding:30px 14px 10px}
+.oval{padding:clamp(104px,28vw,136px) 10% clamp(130px,36vw,160px)}
+.oval .addr{max-width:19em}.oval .confirm{max-width:15ch;font-size:20px}
+.k{color:#a88589}
+.name{font:400 clamp(58px,17vw,84px)/1 var(--script);color:var(--title);margin:8px 0 0}
+.bouquet{width:min(230px,70%);margin:6px auto 0}
+.deco.top{top:-26px;left:50%;width:150px;transform:translateX(-50%)}
+.deco.bot{bottom:-24px;left:50%;width:150px;transform:translateX(-50%) rotate(180deg)}
+.sub{font:400 32px/1 var(--script);color:var(--title);margin:4px 0 0}
+.intro{font-size:17px;font-style:italic;max-width:27ch;margin:14px auto 0;color:var(--ink)}
+.when{margin-top:20px;width:100%;max-width:270px}
+.when .mon{font-size:13px;color:var(--soft)}
+.when .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:4px 0}
+.when .row span{font-size:12px;border-block:1px solid #e2c3c7;padding:7px 0;letter-spacing:.16em}
+.when b{font:500 42px/1 'Cormorant Garamond',serif;color:var(--title)}
+.when .yr{font-size:12px;color:var(--soft)}
+</style>
+<section class="inv" aria-label="Convite">
+  <div class="oval">
+    <svg class="lace" aria-hidden="true"></svg>
+    <svg class="deco top" viewBox="20 2 120 44" aria-hidden="true"><path d="M0 0 C10.5 -8.4 22.5 -6.6 30.0 0 C22.5 6.6 10.5 8.4 0 0Z" fill="#a8c0a2" transform="translate(60.0 26.0) rotate(190)"/><path d="M0 0 C10.5 -8.4 22.5 -6.6 30.0 0 C22.5 6.6 10.5 8.4 0 0Z" fill="#a8c0a2" transform="translate(100.0 26.0) rotate(-10)"/><path d="M0 0 C7.7 -6.2 16.5 -4.8 22.0 0 C16.5 4.8 7.7 6.2 0 0Z" fill="#a8c0a2" transform="translate(52.0 20.0) rotate(215)"/><path d="M0 0 C7.7 -6.2 16.5 -4.8 22.0 0 C16.5 4.8 7.7 6.2 0 0Z" fill="#a8c0a2" transform="translate(108.0 20.0) rotate(-35)"/><path d="M0 0 C6.3 -5.0 13.5 -4.0 18.0 0 C13.5 4.0 6.3 5.0 0 0Z" fill="#a8c0a2" transform="translate(80.0 14.0) rotate(-90)"/><circle cx="38.0" cy="22.0" r="2.6" fill="#d8475a"/><circle cx="44.0" cy="18.0" r="2.6" fill="#d8475a"/><circle cx="48.0" cy="25.0" r="2.6" fill="#d8475a"/><circle cx="33.0" cy="27.0" r="2.6" fill="#d8475a"/><circle cx="116.0" cy="20.0" r="2.6" fill="#d8475a"/><circle cx="122.0" cy="16.0" r="2.6" fill="#d8475a"/><circle cx="126.0" cy="23.0" r="2.6" fill="#d8475a"/><circle cx="111.0" cy="25.0" r="2.6" fill="#d8475a"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(0 58.0 28.0)"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(72 58.0 28.0)"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(144 58.0 28.0)"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(216 58.0 28.0)"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(288 58.0 28.0)"/><circle cx="58.0" cy="28.0" r="2.1" fill="#d8475a"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(30 102.0 28.0)"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(102 102.0 28.0)"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(174 102.0 28.0)"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(246 102.0 28.0)"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(318 102.0 28.0)"/><circle cx="102.0" cy="28.0" r="2.1" fill="#d8475a"/><circle cx="80.0" cy="24.0" r="11.0" fill="#e8576a"/><path d="M71.8 25.1 A8.2 8.2 0 0 0 87.7 26.2" fill="none" stroke="#b8303b" stroke-width="1.0" stroke-linecap="round"/><path d="M85.5 17.9 A6.1 6.1 0 0 0 75.0 21.8" fill="none" stroke="#b8303b" stroke-width="1.0" stroke-linecap="round"/><path d="M77.2 24.6 a3.1 3.1 0 1 0 5.0 -1.6" fill="none" stroke="#b8303b" stroke-width="1.0" stroke-linecap="round"/></svg><svg class="deco bot" viewBox="20 2 120 44" aria-hidden="true"><path d="M0 0 C10.5 -8.4 22.5 -6.6 30.0 0 C22.5 6.6 10.5 8.4 0 0Z" fill="#a8c0a2" transform="translate(60.0 26.0) rotate(190)"/><path d="M0 0 C10.5 -8.4 22.5 -6.6 30.0 0 C22.5 6.6 10.5 8.4 0 0Z" fill="#a8c0a2" transform="translate(100.0 26.0) rotate(-10)"/><path d="M0 0 C7.7 -6.2 16.5 -4.8 22.0 0 C16.5 4.8 7.7 6.2 0 0Z" fill="#a8c0a2" transform="translate(52.0 20.0) rotate(215)"/><path d="M0 0 C7.7 -6.2 16.5 -4.8 22.0 0 C16.5 4.8 7.7 6.2 0 0Z" fill="#a8c0a2" transform="translate(108.0 20.0) rotate(-35)"/><path d="M0 0 C6.3 -5.0 13.5 -4.0 18.0 0 C13.5 4.0 6.3 5.0 0 0Z" fill="#a8c0a2" transform="translate(80.0 14.0) rotate(-90)"/><circle cx="38.0" cy="22.0" r="2.6" fill="#d8475a"/><circle cx="44.0" cy="18.0" r="2.6" fill="#d8475a"/><circle cx="48.0" cy="25.0" r="2.6" fill="#d8475a"/><circle cx="33.0" cy="27.0" r="2.6" fill="#d8475a"/><circle cx="116.0" cy="20.0" r="2.6" fill="#d8475a"/><circle cx="122.0" cy="16.0" r="2.6" fill="#d8475a"/><circle cx="126.0" cy="23.0" r="2.6" fill="#d8475a"/><circle cx="111.0" cy="25.0" r="2.6" fill="#d8475a"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(0 58.0 28.0)"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(72 58.0 28.0)"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(144 58.0 28.0)"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(216 58.0 28.0)"/><ellipse cx="58.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(288 58.0 28.0)"/><circle cx="58.0" cy="28.0" r="2.1" fill="#d8475a"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(30 102.0 28.0)"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(102 102.0 28.0)"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(174 102.0 28.0)"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(246 102.0 28.0)"/><ellipse cx="102.0" cy="23.6" rx="3.6" ry="5.0" fill="#f4bcc8" transform="rotate(318 102.0 28.0)"/><circle cx="102.0" cy="28.0" r="2.1" fill="#d8475a"/><circle cx="80.0" cy="24.0" r="11.0" fill="#e8576a"/><path d="M71.8 25.1 A8.2 8.2 0 0 0 87.7 26.2" fill="none" stroke="#b8303b" stroke-width="1.0" stroke-linecap="round"/><path d="M85.5 17.9 A6.1 6.1 0 0 0 75.0 21.8" fill="none" stroke="#b8303b" stroke-width="1.0" stroke-linecap="round"/><path d="M77.2 24.6 a3.1 3.1 0 1 0 5.0 -1.6" fill="none" stroke="#b8303b" stroke-width="1.0" stroke-linecap="round"/></svg>
+    <p class="caps k">Chá de Cecília<br>na Chácara</p>
+    <p class="name">Cecília</p>
+    <svg class="bouquet" viewBox="10 14 180 84" aria-hidden="true"><path d="M0 0 C16.1 -12.9 34.5 -10.1 46.0 0 C34.5 10.1 16.1 12.9 0 0Z" fill="#a8c0a2" transform="translate(70.0 62.0) rotate(200)"/><path d="M0 0 C16.1 -12.9 34.5 -10.1 46.0 0 C34.5 10.1 16.1 12.9 0 0Z" fill="#a8c0a2" transform="translate(130.0 62.0) rotate(-20)"/><path d="M0 0 C11.9 -9.5 25.5 -7.5 34.0 0 C25.5 7.5 11.9 9.5 0 0Z" fill="#93b08d" transform="translate(60.0 50.0) rotate(225)"/><path d="M0 0 C11.9 -9.5 25.5 -7.5 34.0 0 C25.5 7.5 11.9 9.5 0 0Z" fill="#93b08d" transform="translate(140.0 50.0) rotate(-45)"/><path d="M0 0 C10.5 -8.4 22.5 -6.6 30.0 0 C22.5 6.6 10.5 8.4 0 0Z" fill="#a8c0a2" transform="translate(76.0 76.0) rotate(160)"/><path d="M0 0 C10.5 -8.4 22.5 -6.6 30.0 0 C22.5 6.6 10.5 8.4 0 0Z" fill="#a8c0a2" transform="translate(124.0 76.0) rotate(20)"/><path d="M0 0 C9.1 -7.3 19.5 -5.7 26.0 0 C19.5 5.7 9.1 7.3 0 0Z" fill="#a8c0a2" transform="translate(100.0 34.0) rotate(-90)"/><path d="M0 0 C9.1 -7.3 19.5 -5.7 26.0 0 C19.5 5.7 9.1 7.3 0 0Z" fill="#a8c0a2" transform="translate(42.0 66.0) rotate(190)"/><path d="M0 0 C9.1 -7.3 19.5 -5.7 26.0 0 C19.5 5.7 9.1 7.3 0 0Z" fill="#a8c0a2" transform="translate(158.0 66.0) rotate(-10)"/><circle cx="30.0" cy="60.0" r="2.6" fill="#d8475a"/><circle cx="36.0" cy="56.0" r="2.6" fill="#d8475a"/><circle cx="40.0" cy="63.0" r="2.6" fill="#d8475a"/><circle cx="25.0" cy="65.0" r="2.6" fill="#d8475a"/><circle cx="160.0" cy="58.0" r="2.6" fill="#d8475a"/><circle cx="166.0" cy="54.0" r="2.6" fill="#d8475a"/><circle cx="170.0" cy="61.0" r="2.6" fill="#d8475a"/><circle cx="155.0" cy="63.0" r="2.6" fill="#d8475a"/><circle cx="52.0" cy="40.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="57.0" cy="37.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="48.0" cy="36.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="55.0" cy="44.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="46.0" cy="42.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="150.0" cy="38.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="155.0" cy="35.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="146.0" cy="34.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="153.0" cy="42.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><circle cx="144.0" cy="40.0" r="2.2" fill="#fffaf6" stroke="#e6cfd2" stroke-width=".6"/><ellipse cx="46.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(10 46.0 70.0)"/><ellipse cx="46.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(82 46.0 70.0)"/><ellipse cx="46.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(154 46.0 70.0)"/><ellipse cx="46.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(226 46.0 70.0)"/><ellipse cx="46.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(298 46.0 70.0)"/><circle cx="46.0" cy="70.0" r="2.6" fill="#d8475a"/><ellipse cx="154.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(-10 154.0 70.0)"/><ellipse cx="154.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(62 154.0 70.0)"/><ellipse cx="154.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(134 154.0 70.0)"/><ellipse cx="154.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(206 154.0 70.0)"/><ellipse cx="154.0" cy="64.5" rx="4.5" ry="6.2" fill="#f4bcc8" transform="rotate(278 154.0 70.0)"/><circle cx="154.0" cy="70.0" r="2.6" fill="#d8475a"/><circle cx="70.0" cy="56.0" r="15.0" fill="#e8576a"/><path d="M58.8 57.5 A11.2 11.2 0 0 0 80.5 59.0" fill="none" stroke="#b8303b" stroke-width="1.3" stroke-linecap="round"/><path d="M77.5 47.8 A8.2 8.2 0 0 0 63.2 53.0" fill="none" stroke="#b8303b" stroke-width="1.3" stroke-linecap="round"/><path d="M66.2 56.8 a4.2 4.2 0 1 0 6.8 -2.2" fill="none" stroke="#b8303b" stroke-width="1.3" stroke-linecap="round"/><circle cx="130.0" cy="56.0" r="15.0" fill="#f2a2b2"/><path d="M118.8 57.5 A11.2 11.2 0 0 0 140.5 59.0" fill="none" stroke="#d06f86" stroke-width="1.3" stroke-linecap="round"/><path d="M137.5 47.8 A8.2 8.2 0 0 0 123.2 53.0" fill="none" stroke="#d06f86" stroke-width="1.3" stroke-linecap="round"/><path d="M126.2 56.8 a4.2 4.2 0 1 0 6.8 -2.2" fill="none" stroke="#d06f86" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="84.0" cy="33.6" rx="3.6" ry="5.0" fill="#d8475a" transform="rotate(0 84.0 38.0)"/><ellipse cx="84.0" cy="33.6" rx="3.6" ry="5.0" fill="#d8475a" transform="rotate(72 84.0 38.0)"/><ellipse cx="84.0" cy="33.6" rx="3.6" ry="5.0" fill="#d8475a" transform="rotate(144 84.0 38.0)"/><ellipse cx="84.0" cy="33.6" rx="3.6" ry="5.0" fill="#d8475a" transform="rotate(216 84.0 38.0)"/><ellipse cx="84.0" cy="33.6" rx="3.6" ry="5.0" fill="#d8475a" transform="rotate(288 84.0 38.0)"/><circle cx="84.0" cy="38.0" r="2.1" fill="#f7d27e"/><ellipse cx="118.0" cy="31.6" rx="3.6" ry="5.0" fill="#e8576a" transform="rotate(20 118.0 36.0)"/><ellipse cx="118.0" cy="31.6" rx="3.6" ry="5.0" fill="#e8576a" transform="rotate(92 118.0 36.0)"/><ellipse cx="118.0" cy="31.6" rx="3.6" ry="5.0" fill="#e8576a" transform="rotate(164 118.0 36.0)"/><ellipse cx="118.0" cy="31.6" rx="3.6" ry="5.0" fill="#e8576a" transform="rotate(236 118.0 36.0)"/><ellipse cx="118.0" cy="31.6" rx="3.6" ry="5.0" fill="#e8576a" transform="rotate(308 118.0 36.0)"/><circle cx="118.0" cy="36.0" r="2.1" fill="#f7d27e"/><ellipse cx="100.0" cy="44.8" rx="10.1" ry="14.4" fill="#f6c3cd" transform="rotate(20 100.0 58.0)"/><ellipse cx="100.0" cy="44.8" rx="10.1" ry="14.4" fill="#f6c3cd" transform="rotate(65 100.0 58.0)"/><ellipse cx="100.0" cy="44.8" rx="10.1" ry="14.4" fill="#f6c3cd" transform="rotate(110 100.0 58.0)"/><ellipse cx="100.0" cy="44.8" rx="10.1" ry="14.4" fill="#f6c3cd" transform="rotate(155 100.0 58.0)"/><ellipse cx="100.0" cy="44.8" rx="10.1" ry="14.4" fill="#f6c3cd" transform="rotate(200 100.0 58.0)"/><ellipse cx="100.0" cy="44.8" rx="10.1" ry="14.4" fill="#f6c3cd" transform="rotate(245 100.0 58.0)"/><ellipse cx="100.0" cy="44.8" rx="10.1" ry="14.4" fill="#f6c3cd" transform="rotate(290 100.0 58.0)"/><ellipse cx="100.0" cy="44.8" rx="10.1" ry="14.4" fill="#f6c3cd" transform="rotate(335 100.0 58.0)"/><ellipse cx="100.0" cy="47.4" rx="8.1" ry="11.5" fill="#f1a9b8" transform="rotate(16 100.0 58.0)"/><ellipse cx="100.0" cy="47.4" rx="8.1" ry="11.5" fill="#f1a9b8" transform="rotate(61 100.0 58.0)"/><ellipse cx="100.0" cy="47.4" rx="8.1" ry="11.5" fill="#f1a9b8" transform="rotate(106 100.0 58.0)"/><ellipse cx="100.0" cy="47.4" rx="8.1" ry="11.5" fill="#f1a9b8" transform="rotate(151 100.0 58.0)"/><ellipse cx="100.0" cy="47.4" rx="8.1" ry="11.5" fill="#f1a9b8" transform="rotate(196 100.0 58.0)"/><ellipse cx="100.0" cy="47.4" rx="8.1" ry="11.5" fill="#f1a9b8" transform="rotate(241 100.0 58.0)"/><ellipse cx="100.0" cy="47.4" rx="8.1" ry="11.5" fill="#f1a9b8" transform="rotate(286 100.0 58.0)"/><ellipse cx="100.0" cy="47.4" rx="8.1" ry="11.5" fill="#f1a9b8" transform="rotate(331 100.0 58.0)"/><ellipse cx="100.0" cy="50.3" rx="5.8" ry="8.4" fill="#f6c3cd" transform="rotate(12 100.0 58.0)"/><ellipse cx="100.0" cy="50.3" rx="5.8" ry="8.4" fill="#f6c3cd" transform="rotate(57 100.0 58.0)"/><ellipse cx="100.0" cy="50.3" rx="5.8" ry="8.4" fill="#f6c3cd" transform="rotate(102 100.0 58.0)"/><ellipse cx="100.0" cy="50.3" rx="5.8" ry="8.4" fill="#f6c3cd" transform="rotate(147 100.0 58.0)"/><ellipse cx="100.0" cy="50.3" rx="5.8" ry="8.4" fill="#f6c3cd" transform="rotate(192 100.0 58.0)"/><ellipse cx="100.0" cy="50.3" rx="5.8" ry="8.4" fill="#f6c3cd" transform="rotate(237 100.0 58.0)"/><ellipse cx="100.0" cy="50.3" rx="5.8" ry="8.4" fill="#f6c3cd" transform="rotate(282 100.0 58.0)"/><ellipse cx="100.0" cy="50.3" rx="5.8" ry="8.4" fill="#f6c3cd" transform="rotate(327 100.0 58.0)"/><ellipse cx="100.0" cy="53.2" rx="3.6" ry="5.2" fill="#eb8fa3" transform="rotate(7 100.0 58.0)"/><ellipse cx="100.0" cy="53.2" rx="3.6" ry="5.2" fill="#eb8fa3" transform="rotate(52 100.0 58.0)"/><ellipse cx="100.0" cy="53.2" rx="3.6" ry="5.2" fill="#eb8fa3" transform="rotate(97 100.0 58.0)"/><ellipse cx="100.0" cy="53.2" rx="3.6" ry="5.2" fill="#eb8fa3" transform="rotate(142 100.0 58.0)"/><ellipse cx="100.0" cy="53.2" rx="3.6" ry="5.2" fill="#eb8fa3" transform="rotate(187 100.0 58.0)"/><ellipse cx="100.0" cy="53.2" rx="3.6" ry="5.2" fill="#eb8fa3" transform="rotate(232 100.0 58.0)"/><ellipse cx="100.0" cy="53.2" rx="3.6" ry="5.2" fill="#eb8fa3" transform="rotate(277 100.0 58.0)"/><ellipse cx="100.0" cy="53.2" rx="3.6" ry="5.2" fill="#eb8fa3" transform="rotate(322 100.0 58.0)"/><circle cx="100.0" cy="58.0" r="2.9" fill="#d8475a"/><ellipse cx="86.0" cy="76.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(0 86.0 80.0)"/><ellipse cx="86.0" cy="76.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(72 86.0 80.0)"/><ellipse cx="86.0" cy="76.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(144 86.0 80.0)"/><ellipse cx="86.0" cy="76.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(216 86.0 80.0)"/><ellipse cx="86.0" cy="76.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(288 86.0 80.0)"/><circle cx="86.0" cy="80.0" r="1.8" fill="#e8576a"/><ellipse cx="115.0" cy="78.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(30 115.0 82.0)"/><ellipse cx="115.0" cy="78.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(102 115.0 82.0)"/><ellipse cx="115.0" cy="78.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(174 115.0 82.0)"/><ellipse cx="115.0" cy="78.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(246 115.0 82.0)"/><ellipse cx="115.0" cy="78.2" rx="3.1" ry="4.3" fill="#fbe1e6" transform="rotate(318 115.0 82.0)"/><circle cx="115.0" cy="82.0" r="1.8" fill="#e8576a"/></svg>
+    <p class="sub">chá de bebê</p>
+    <p class="intro">Entre flores, risadas e um cafezinho gostoso, vamos celebrar a chegada da nossa Cecília. Sua presença vai deixar esse dia ainda mais doce.</p>
+    <div class="when">
+      <p class="caps mon">Janeiro</p>
+      <div class="row"><span class="caps">Sábado</span><b>16</b><span class="caps">Às 15:00</span></div>
+      <p class="caps yr">2027</p>
+    </div>
+    <p class="caps gift">Sugestão de presente<br><span>fralda M ou G + mimo</span></p>
+    <p class="caps addr"><a href="https://www.google.com/maps/search/?api=1&query=Rua+Joaquim+Caetano+Monteiro%2C+352%2C+Suzano+-+SP" target="_blank" rel="noopener">Chácara · Suzano<br>Rua Joaquim Caetano<br>Monteiro, nº 352</a></p>
+    <a class="confirm" href="#confirmar">Por favor, confirme sua presença até 20 de dezembro</a>
+  </div>
+  <div class="acts">
+    <a class="btn" href="#confirmar">Confirmar presença</a>
+    <div class="row">
+      <a class="btn ghost" href="#presentes">Presentes</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Rua+Joaquim+Caetano+Monteiro%2C+352%2C+Suzano+-+SP" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+    <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ch%C3%A1+de+beb%C3%AA+da+Cec%C3%ADlia&dates=20270116T150000/20270116T190000&ctz=America/Sao_Paulo&location=Rua+Joaquim+Caetano+Monteiro%2C+352%2C+Suzano+-+SP" target="_blank" rel="noopener">Salvar na agenda</a>
+  </div>
+</section>
+
+<style>
+form{display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:17px}
+input[type=text],input[type=number],textarea,select{font:17px 'Cormorant Garamond',serif;font-weight:500;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;width:100%}
+textarea{min-height:84px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--btn) 50%),linear-gradient(135deg,var(--btn) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
+.seg legend{font-weight:600;font-size:17px;margin-bottom:6px;padding:0}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1.5px solid var(--line);font-weight:600;cursor:pointer;text-align:center;padding:0 8px;background:var(--card)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--pick);border-color:var(--btn);color:var(--btn)}
+.chosen{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--field);font-size:17px}
+.chosen b{display:block;font-size:17px;margin-bottom:2px}
+.chosen a{color:var(--btn);font-weight:600}
+.hint{font-weight:500;font-size:15px;color:var(--soft);margin-top:-4px}
+.err{color:#c23b48;font-size:16px;margin:-6px 0 0;min-height:1em}
+.note{font-size:15px;color:var(--soft);text-align:center;margin:0}
+.ok{text-align:center;display:grid;gap:12px;font-size:18px}
+.ok[hidden]{display:none}
+.okh{font:400 44px/1 var(--script);color:var(--title);margin:0}
+.ok p{margin:0}
+button.btn:disabled{opacity:.6;cursor:wait}
+#qtd[disabled]{opacity:.5}
+.foot{text-align:center;font:400 26px var(--script2);color:var(--title);margin:4px 0 70px}
+.gift{font-size:12px;color:var(--soft);margin-top:16px!important;line-height:1.7}
+.gift span{font:400 24px/1.1 var(--script2);color:var(--title);letter-spacing:0;text-transform:none}
+.deco{position:absolute!important;z-index:3!important;pointer-events:none}
+</style>
+<section class="card" id="confirmar" aria-labelledby="t-rsvp">
+  <h2 id="t-rsvp">Confirme sua presença</h2>
+  <p class="lead">Até 20 de dezembro · leva menos de um minuto</p>
+  <div class="ok" id="ok" hidden><p class="okh">Obrigada! 💕</p><p id="okTxt"></p><button class="btn ghost" id="again" type="button">Enviar outra confirmação</button></div>
+  <form id="f" novalidate>
+    <label class="f">Seu nome<input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria e João"></label>
+    <fieldset class="seg">
+      <legend>Você vem?</legend>
+      <label><input type="radio" name="vai" value="sim" checked>Sim, vou!</label>
+      <label><input type="radio" name="vai" value="nao">Não poderei ir</label>
+    </fieldset>
+    <label class="f">Quantas pessoas, contando você?<input type="number" id="qtd" min="1" max="20" value="1" inputmode="numeric"></label>
+    <label class="f">Fralda que vai levar<small class="hint">Estamos precisando dos tamanhos M e G</small><select id="fr"><option value="">Escolha uma opção</option><option value="M">Fralda tamanho M</option><option value="G">Fralda tamanho G</option><option value="nao">Não vou levar fralda</option></select></label>
+    <div class="chosen" id="chosen"></div>
+    <label class="f">Recadinho para a Cecília (opcional)<textarea id="msg" placeholder="Um carinho para a mamãe e a bebê"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="send" type="submit">Confirmar presença</button>
+    <p class="note">Sua confirmação chega direto para nós. Não precisa baixar nada.</p>
+  </form>
+</section>
+
+<style>
+.cats{display:grid;gap:12px}
+details{border:1.5px solid var(--line);border-radius:16px;background:var(--field);overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;font-weight:700;font-size:18px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary small{margin-left:auto;font-weight:500;color:var(--soft);white-space:nowrap;font-size:15px}
+summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--btn);border-bottom:2px solid var(--btn);transform:rotate(45deg);margin-top:-4px;transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.items{display:grid;gap:6px;padding:0 10px 12px}
+.gi{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;min-height:46px;padding:6px 10px;border-radius:12px;background:var(--card);border:1.5px solid transparent;cursor:pointer;font-size:17px;line-height:1.25}
+.gi input{appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--btn);border-radius:6px;display:grid;place-items:center;background:#fff}
+.gi input:checked{background:var(--btn)}
+.gi input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.gi:has(input:checked){border-color:var(--btn);background:var(--pick)}
+.gi:has(input:focus-visible){outline:3px solid var(--line)}
+.gi em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
+.gi.taken{cursor:default;color:var(--soft)}
+.gi.taken span{text-decoration:line-through;text-decoration-color:var(--btn)}
+.gi.taken input{border-color:var(--line);background:var(--field)}
+.gi.taken em{color:var(--btn);font-weight:600}
+.gi.rep em{color:var(--title2)}
+.gi.mine em{color:var(--btn);font-weight:700}
+.gift-top{display:flex;justify-content:center;margin:-8px 0 8px}
+.gift-top svg{width:64px;height:64px}
+.how{font-size:16px;text-align:center;margin:-10px 0 18px;color:var(--ink)}
+#online{margin-top:16px;display:none}
+.bar{position:fixed;z-index:20;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--paper);box-shadow:0 12px 30px -10px rgba(90,40,50,.45);transition:transform .3s,visibility .3s;visibility:hidden}
+.bar.on{transform:translate(-50%,0);visibility:visible}
+.bar p{margin:0;font-weight:600;font-size:16px;line-height:1.2;flex:1}
+.bar .btn{width:auto;min-height:44px;font-size:13px}
+.adm{display:none;border:1.5px dashed var(--btn);border-radius:16px;padding:14px;margin:0 0 16px;background:var(--field);font-size:16px}
+.adm.on{display:grid;gap:10px}
+.adm b{color:var(--btn)}
+.adm input{font:17px 'Cormorant Garamond',serif;font-weight:500;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
+.adm .st{margin:0;color:var(--soft);font-size:15px}
+.gi.pend{border-color:var(--title);border-style:dashed}
+</style>
+<section class="card" id="presentes" aria-labelledby="t-gift">
+  <div class="gift-top"><svg viewBox="40 30 120 60" aria-hidden="true"><path d="M0 0 C10.5 -8.4 22.5 -6.6 30.0 0 C22.5 6.6 10.5 8.4 0 0Z" fill="#93b08d" transform="translate(80.0 62.0) rotate(200)"/><path d="M0 0 C10.5 -8.4 22.5 -6.6 30.0 0 C22.5 6.6 10.5 8.4 0 0Z" fill="#93b08d" transform="translate(120.0 62.0) rotate(-20)"/><circle cx="84.0" cy="58.0" r="13.0" fill="#e8576a"/><path d="M74.2 59.3 A9.8 9.8 0 0 0 93.1 60.6" fill="none" stroke="#b8303b" stroke-width="1.2" stroke-linecap="round"/><path d="M90.5 50.9 A7.2 7.2 0 0 0 78.2 55.4" fill="none" stroke="#b8303b" stroke-width="1.2" stroke-linecap="round"/><path d="M80.8 58.6 a3.6 3.6 0 1 0 5.9 -1.9" fill="none" stroke="#b8303b" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="120.0" cy="54.0" rx="5.0" ry="6.8" fill="#f4bcc8" transform="rotate(0 120.0 60.0)"/><ellipse cx="120.0" cy="54.0" rx="5.0" ry="6.8" fill="#f4bcc8" transform="rotate(72 120.0 60.0)"/><ellipse cx="120.0" cy="54.0" rx="5.0" ry="6.8" fill="#f4bcc8" transform="rotate(144 120.0 60.0)"/><ellipse cx="120.0" cy="54.0" rx="5.0" ry="6.8" fill="#f4bcc8" transform="rotate(216 120.0 60.0)"/><ellipse cx="120.0" cy="54.0" rx="5.0" ry="6.8" fill="#f4bcc8" transform="rotate(288 120.0 60.0)"/><circle cx="120.0" cy="60.0" r="2.9" fill="#d8475a"/><ellipse cx="100.0" cy="47.2" rx="6.7" ry="9.6" fill="#f6c3cd" transform="rotate(20 100.0 56.0)"/><ellipse cx="100.0" cy="47.2" rx="6.7" ry="9.6" fill="#f6c3cd" transform="rotate(65 100.0 56.0)"/><ellipse cx="100.0" cy="47.2" rx="6.7" ry="9.6" fill="#f6c3cd" transform="rotate(110 100.0 56.0)"/><ellipse cx="100.0" cy="47.2" rx="6.7" ry="9.6" fill="#f6c3cd" transform="rotate(155 100.0 56.0)"/><ellipse cx="100.0" cy="47.2" rx="6.7" ry="9.6" fill="#f6c3cd" transform="rotate(200 100.0 56.0)"/><ellipse cx="100.0" cy="47.2" rx="6.7" ry="9.6" fill="#f6c3cd" transform="rotate(245 100.0 56.0)"/><ellipse cx="100.0" cy="47.2" rx="6.7" ry="9.6" fill="#f6c3cd" transform="rotate(290 100.0 56.0)"/><ellipse cx="100.0" cy="47.2" rx="6.7" ry="9.6" fill="#f6c3cd" transform="rotate(335 100.0 56.0)"/><ellipse cx="100.0" cy="49.0" rx="5.4" ry="7.7" fill="#f1a9b8" transform="rotate(16 100.0 56.0)"/><ellipse cx="100.0" cy="49.0" rx="5.4" ry="7.7" fill="#f1a9b8" transform="rotate(61 100.0 56.0)"/><ellipse cx="100.0" cy="49.0" rx="5.4" ry="7.7" fill="#f1a9b8" transform="rotate(106 100.0 56.0)"/><ellipse cx="100.0" cy="49.0" rx="5.4" ry="7.7" fill="#f1a9b8" transform="rotate(151 100.0 56.0)"/><ellipse cx="100.0" cy="49.0" rx="5.4" ry="7.7" fill="#f1a9b8" transform="rotate(196 100.0 56.0)"/><ellipse cx="100.0" cy="49.0" rx="5.4" ry="7.7" fill="#f1a9b8" transform="rotate(241 100.0 56.0)"/><ellipse cx="100.0" cy="49.0" rx="5.4" ry="7.7" fill="#f1a9b8" transform="rotate(286 100.0 56.0)"/><ellipse cx="100.0" cy="49.0" rx="5.4" ry="7.7" fill="#f1a9b8" transform="rotate(331 100.0 56.0)"/><ellipse cx="100.0" cy="50.9" rx="3.9" ry="5.6" fill="#f6c3cd" transform="rotate(12 100.0 56.0)"/><ellipse cx="100.0" cy="50.9" rx="3.9" ry="5.6" fill="#f6c3cd" transform="rotate(57 100.0 56.0)"/><ellipse cx="100.0" cy="50.9" rx="3.9" ry="5.6" fill="#f6c3cd" transform="rotate(102 100.0 56.0)"/><ellipse cx="100.0" cy="50.9" rx="3.9" ry="5.6" fill="#f6c3cd" transform="rotate(147 100.0 56.0)"/><ellipse cx="100.0" cy="50.9" rx="3.9" ry="5.6" fill="#f6c3cd" transform="rotate(192 100.0 56.0)"/><ellipse cx="100.0" cy="50.9" rx="3.9" ry="5.6" fill="#f6c3cd" transform="rotate(237 100.0 56.0)"/><ellipse cx="100.0" cy="50.9" rx="3.9" ry="5.6" fill="#f6c3cd" transform="rotate(282 100.0 56.0)"/><ellipse cx="100.0" cy="50.9" rx="3.9" ry="5.6" fill="#f6c3cd" transform="rotate(327 100.0 56.0)"/><ellipse cx="100.0" cy="52.8" rx="2.4" ry="3.5" fill="#eb8fa3" transform="rotate(7 100.0 56.0)"/><ellipse cx="100.0" cy="52.8" rx="2.4" ry="3.5" fill="#eb8fa3" transform="rotate(52 100.0 56.0)"/><ellipse cx="100.0" cy="52.8" rx="2.4" ry="3.5" fill="#eb8fa3" transform="rotate(97 100.0 56.0)"/><ellipse cx="100.0" cy="52.8" rx="2.4" ry="3.5" fill="#eb8fa3" transform="rotate(142 100.0 56.0)"/><ellipse cx="100.0" cy="52.8" rx="2.4" ry="3.5" fill="#eb8fa3" transform="rotate(187 100.0 56.0)"/><ellipse cx="100.0" cy="52.8" rx="2.4" ry="3.5" fill="#eb8fa3" transform="rotate(232 100.0 56.0)"/><ellipse cx="100.0" cy="52.8" rx="2.4" ry="3.5" fill="#eb8fa3" transform="rotate(277 100.0 56.0)"/><ellipse cx="100.0" cy="52.8" rx="2.4" ry="3.5" fill="#eb8fa3" transform="rotate(322 100.0 56.0)"/><circle cx="100.0" cy="56.0" r="1.9" fill="#d8475a"/></svg></div>
+  <h2 id="t-gift">Lista de presentes</h2>
+  <p class="lead">Totalmente opcional</p>
+  <p class="how">Sua presença já é o nosso maior presente. Nosso pedido é fralda + mimo, mas, se quiser mimar a Cecília com algo que ainda falta, fique à vontade para escolher aqui. Os itens riscados já foram escolhidos.</p>
+  <div class="cats" id="cats"></div>
+  <a class="btn ghost" id="online" href="#" target="_blank" rel="noopener">Ver lista online</a>
+</section>
+
+<p class="foot">Esperamos por você!</p>
+</main>
+
+<div class="bar" id="bar" aria-live="polite"><p id="barTxt"></p><a class="btn" href="#confirmar">Confirmar</a></div>
+
+<script>
+{
+  /* E-mail que recebe as confirmações (via FormSubmit). */
+  const EMAIL = "gabyh_2525@hotmail.com";
+  /* Planilha da lista: coluna B = presente, coluna C = quem vai dar. Item com nome aparece riscado. */
+  const SHEET = "1YAvKtfFdPoYUMOwyxGA6j6c5FBGhPvnmIY0szYEENj8";
+  const GIFT_URL = "";
+  /* [categoria, [[id, item, pode repetir?]]] */
+  const GIFTS = [["Higiene e banho", [["banheira", "Banheira", false], ["toalhas-de-banho-com-capuz", "Toalhas de banho com capuz", false], ["kit-higiene-bebe-pentinhos", "Kit higiene bebê (pentinhos)", false], ["sabonete-e-shampoo-neutros", "Sabonete e shampoo neutros", true], ["lencos-umedecidos", "Lenços umedecidos", true], ["pomada-para-assadura", "Pomada para assadura", true], ["cortador-de-unhas-e-tesourinha", "Cortador de unhas e tesourinha", false], ["termometro", "Termômetro", false], ["fraldas-de-pano", "Fraldas de pano", true]]], ["Roupinhas", [["bodies-de-manga-longa-rn-e-p", "Bodies de manga longa (RN e P)", true]]], ["Quarto e sono", [["berco-acoplado", "Berço acoplado", false], ["lencol-com-elastico-para-berco", "Lençol com elástico para berço", false], ["protetor-de-berco", "Protetor de berço", false], ["protetor-de-colchao", "Protetor de colchão", false], ["cobertor-de-microfibra", "Cobertor de microfibra", false], ["mobile", "Móbile", false], ["suporte-para-mobile", "Suporte para móbile", false], ["ruido-branco", "Ruído branco", false], ["suporte-para-ruido-branco-e-baba-eletron", "Suporte para ruído branco e babá eletrônica", false]]], ["Organização", [["colmeia-organizadora", "Colmeia organizadora", false], ["carro-auxiliar", "Carro auxiliar", false], ["bolsa-organizadora", "Bolsa organizadora", false], ["cabide-infantil", "Cabide infantil", false], ["cesto-de-roupa-suja", "Cesto de roupa suja", false], ["lixeira", "Lixeira", false]]], ["Alimentação e amamentação", [["almofada-de-amamentacao", "Almofada de amamentação", false], ["bomba-de-tirar-leite", "Bomba de tirar leite", false], ["pote-de-armazenamento-de-leite", "Pote de armazenamento de leite", false], ["esterilizador-de-mamadeira", "Esterilizador de mamadeira", false], ["babadores", "Babadores", true]]], ["Para brincar", [["mordedores", "Mordedores", true], ["livrinhos-de-pano", "Livrinhos de pano", false], ["chocalhos", "Chocalhos", true]]]];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+  const norm = s => String(s || "").toLowerCase().replace(/\(pode repetir\)/, "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+  const LABEL = {}, BYNAME = {};
+  GIFTS.forEach(([, items]) => items.forEach(([id, t]) => { LABEL[id] = t; BYNAME[norm(t)] = id; }));
+  const sel = new Set();
+  const taken = {};
+  let mineSent = [];
+  try { mineSent = JSON.parse(localStorage.getItem("cecilia-presentes") || "[]"); } catch (e) {}
+
+  const render = () => {
+    const open = [...document.querySelectorAll("#cats details")].map(d => d.open);
+    $("cats").innerHTML = GIFTS.map(([cat, items], i) => {
+      const free = items.filter(([id, , rep]) => rep || !taken[id]).length;
+      return `<details${(open.length ? open[i] : i < 2) ? " open" : ""}><summary>${esc(cat)}<small>${free} de ${items.length} livres</small></summary><div class="items">${
+        items.map(([id, t, rep]) => {
+          const tk = !rep && !!taken[id], mine = sel.has(id), sent = mineSent.includes(id);
+          const tag = sent ? "seu presente 💕" : rep ? "pode repetir" : tk ? "já escolhido" : "";
+          const cls = ["gi", tk && !sent ? "taken" : "", rep ? "rep" : "", mine || sent ? "mine" : ""].join(" ");
+          return `<label class="${cls}"><input type="checkbox" data-id="${esc(id)}"${mine || sent ? " checked" : ""}${(tk || sent) ? " disabled" : ""}><span>${esc(t)}</span><em>${tag}</em></label>`;
+        }).join("")}</div></details>`;
+    }).join("");
+    const n = sel.size;
+    $("bar").classList.toggle("on", n > 0);
+    $("barTxt").textContent = n === 1 ? "1 presente escolhido" : `${n} presentes escolhidos`;
+    $("chosen").innerHTML = n
+      ? `<b>Da nossa lista, você escolheu:</b>${[...sel].map(id => esc(LABEL[id])).join(", ")} · <a href="#presentes">trocar</a>`
+      : `<b>Sobre presentes</b>Nosso pedido é só fralda (M ou G) + mimo. Se quiser presentear com algo que ainda falta, temos uma <a href="#presentes">listinha logo abaixo</a>, sem nenhuma obrigação.`;
+  };
+
+  $("cats").addEventListener("change", e => {
+    const id = e.target.dataset.id; if (!id) return;
+    e.target.checked ? sel.add(id) : sel.delete(id);
+    render();
+  });
+
+  /* Lê a planilha (só leitura) e risca o que já tem nome */
+  window.__lista = res => {
+    try {
+      for (const k in taken) delete taken[k];
+      (res.table.rows || []).forEach(r => {
+        const item = r.c && r.c[0] && r.c[0].v, who = r.c && r.c[1] && r.c[1].v;
+        const id = BYNAME[norm(item)];
+        if (id && who && String(who).trim()) taken[id] = true;
+      });
+      [...sel].forEach(id => { if (taken[id]) sel.delete(id); });
+      render();
+    } catch (e) {}
+  };
+  const loadSheet = () => {
+    const s = document.createElement("script");
+    s.src = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=responseHandler:__lista&range=B5:C80&headers=0&_=${Date.now()}`;
+    s.onload = s.onerror = () => s.remove();
+    document.body.appendChild(s);
+  };
+  loadSheet();
+  setInterval(loadSheet, 60000);
+
+  const vai = () => document.querySelector("input[name=vai]:checked").value === "sim";
+  $("f").addEventListener("change", () => { $("qtd").disabled = !vai(); });
+  $("f").addEventListener("submit", async e => {
+    e.preventDefault();
+    const nome = $("nome").value.trim();
+    if (!nome) { $("err").textContent = "Escreva seu nome para confirmar."; $("nome").focus(); return; }
+    const fr = $("fr").value, n = Math.max(1, Math.min(20, parseInt($("qtd").value, 10) || 1));
+    const gifts = [...sel].map(id => LABEL[id]);
+    const data = {
+      _subject: vai() ? `Chá da Cecília: ${nome} confirmou presença` : `Chá da Cecília: ${nome} não poderá ir`,
+      _template: "table",
+      "Nome": nome,
+      "Vai ao chá?": vai() ? "Sim" : "Não",
+      "Quantas pessoas": vai() ? String(n) : "-",
+      "Fralda": fr === "M" || fr === "G" ? `Tamanho ${fr} + mimo` : fr === "nao" ? "Não vai levar fralda" : "Não informou",
+      "Presente da lista": gifts.length ? gifts.join(", ") : "Nenhum",
+      "Recado": $("msg").value.trim() || "-"
+    };
+    $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Enviando…";
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === "false") throw new Error(j.message || "falha");
+      if (gifts.length) { mineSent = [...new Set([...mineSent, ...sel])]; try { localStorage.setItem("cecilia-presentes", JSON.stringify(mineSent)); } catch (e) {} sel.clear(); render(); }
+      $("okTxt").textContent = vai() ? "Sua presença está confirmada. Até dia 16 de janeiro!" : "Recebemos seu recado. Obrigada pelo carinho!";
+      $("f").hidden = true; $("ok").hidden = false;
+    } catch (err) {
+      $("err").textContent = "Não conseguimos enviar agora. Confira a internet e tente de novo, por favor.";
+    } finally {
+      $("send").disabled = false; $("send").textContent = "Confirmar presença";
+    }
+  });
+  $("again").addEventListener("click", () => { $("f").reset(); $("qtd").disabled = false; $("ok").hidden = true; $("f").hidden = false; });
+  if (/^https:\/\//.test(GIFT_URL)) { $("online").href = GIFT_URL; $("online").style.display = "flex"; }
+
+  render();
+
+  /* Renda vermelha em volta do oval (modelo morangos) */
+  const lace = document.querySelector(".lace");
+  if (lace) {
+    const drawLace = () => {
+      const W = lace.clientWidth, H = lace.clientHeight;
+      if (!W || !H) return;
+      const cx = W / 2, cy = H / 2, rx = W / 2 - 16, ry = H / 2 - 16;
+      const P = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
+      const n = Math.round(P / 25);
+      let s = "";
+      for (let i = 0; i < n; i++) {
+        const t = i / n * Math.PI * 2;
+        const x = cx + rx * Math.cos(t), y = cy + ry * Math.sin(t);
+        let nx = Math.cos(t) / rx, ny = Math.sin(t) / ry; const l = Math.hypot(nx, ny); nx /= l; ny /= l;
+        const ex = x + nx * 5, ey = y + ny * 5;
+        s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="#f8d9de" stroke="#c9454f" stroke-width="1.4"/>` +
+             `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="3.4" fill="#fff6f4" stroke="#c9454f" stroke-width="1.1"/>` +
+             `<circle cx="${(x + nx * 10).toFixed(1)}" cy="${(y + ny * 10).toFixed(1)}" r="1.4" fill="#c9454f"/>`;
+      }
+      s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx - 2}" ry="${ry - 2}" fill="none" stroke="#c9454f" stroke-width="1.6"/>`;
+      lace.innerHTML = s;
+    };
+    const laceRO = new ResizeObserver(drawLace); laceRO.observe(lace);
+  }
+
+  /* Jardim de flores do campo (modelo jardim) */
+  const meadow = document.querySelector(".meadow");
+  if (meadow) {
+    let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const pick = a => a[Math.floor(r() * a.length)];
+    const PINK = ["#f2a9bb", "#f6c3cf", "#eb93a9", "#f9d6dd"], BLUE = ["#8ea9d8", "#a9bfe3", "#7d97c9"], SAGE = "#93a98f";
+    const petals = (x, y, R, col, k, mid) => {
+      let o = ""; for (let i = 0; i < k; i++) { const a = i / k * 360; o += `<ellipse cx="${x}" cy="${y - R * .55}" rx="${R * .42}" ry="${R * .6}" fill="${col}" transform="rotate(${a} ${x} ${y})" opacity=".92"/>`; }
+      return o + `<circle cx="${x}" cy="${y}" r="${R * .28}" fill="${mid}"/>`;
+    };
+    const peony = (x, y, R) => {
+      let o = ""; [1, .78, .55, .32].forEach((f, j) => { o += petals(x, y, R * f, ["#f4b6c4", "#f0a0b4", "#f6c6d1", "#e98aa2"][j], 8, j === 3 ? "#e27f98" : "transparent"); });
+      return o;
+    };
+    const spike = (x, y, col) => { let o = ""; for (let i = 0; i < 7; i++) o += `<ellipse cx="${x + (i % 2 ? 2.5 : -2.5)}" cy="${y + i * 6}" rx="3.4" ry="4.4" fill="${col}" opacity=".85"/>`; return o; };
+    const cluster = (x, y) => { let o = ""; for (let i = 0; i < 6; i++) o += `<circle cx="${x + (r() - .5) * 14}" cy="${y + (r() - .5) * 10}" r="2.4" fill="#fffaf5" stroke="#e3d6cc" stroke-width=".6"/>`; return o; };
+    let stems = "", blooms = "";
+    for (let i = 0; i < 34; i++) {
+      const x = 6 + i * 11.8 + (r() - .5) * 8, h = 45 + r() * 95, sw = (r() - .5) * 30, tx = x + sw, ty = 230 - h;
+      stems += `<path d="M${x.toFixed(1)} 232 Q${(x + sw / 3).toFixed(1)} ${(230 - h / 2).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="${SAGE}" stroke-width="1.3"/>`;
+      if (r() < .7) stems += `<ellipse cx="${(x + sw / 4 + 5).toFixed(1)}" cy="${(230 - h * .35).toFixed(1)}" rx="3" ry="9" fill="#a9bca4" transform="rotate(${(30 + r() * 30).toFixed(0)} ${(x + sw / 4 + 5).toFixed(1)} ${(230 - h * .35).toFixed(1)})" opacity=".85"/>`;
+      const kind = r();
+      if (kind < .3) blooms += petals(tx, ty, 6 + r() * 4, pick(BLUE), 5, "#f3d27e");
+      else if (kind < .55) blooms += petals(tx, ty, 6 + r() * 4, pick(PINK), 5, "#f7e3a3");
+      else if (kind < .75) blooms += spike(tx, ty, r() < .5 ? "#b6a8dc" : pick(BLUE));
+      else blooms += cluster(tx, ty);
+    }
+    [[40, 212, 24], [128, 222, 20], [250, 216, 26], [350, 210, 22], [196, 228, 15]].forEach(([x, y, R]) => {
+      blooms += `<ellipse cx="${x - R}" cy="${y + 4}" rx="${R * .5}" ry="${R * .22}" fill="#a3b89f" transform="rotate(-20 ${x - R} ${y + 4})"/><ellipse cx="${x + R}" cy="${y + 6}" rx="${R * .5}" ry="${R * .22}" fill="#93a98f" transform="rotate(18 ${x + R} ${y + 6})"/>` + peony(x, y, R);
+    });
+    meadow.innerHTML = `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#f7e6ea" stop-opacity=".55"/></linearGradient></defs>` + stems + blooms + `<rect width="400" height="240" fill="url(#fade)"/>`;
+  }
+
+}
+</script>
+</body>
+</html>
