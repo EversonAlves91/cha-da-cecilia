@@ -156,7 +156,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
   <p class="lead">Até 20 de dezembro · leva menos de um minuto</p>
   <div class="ok" id="ok" hidden><div class="tick">✓</div><p class="okh" id="okH">Presença confirmada!</p><p id="okTxt"></p><button class="lnk" id="again" type="button">Confirmar outra pessoa</button></div>
   <form id="f" novalidate>
-    <label class="f"><span>Seu nome <b class="req">*</b></span><input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria e João"></label>
+    <label class="f"><span>Nome e sobrenome <b class="req">*</b></span><input type="text" id="nome" autocomplete="name" autocapitalize="words" placeholder="Ex.: Maria Souza"></label>
     <fieldset class="seg">
       <legend>Você vem?</legend>
       <label><input type="radio" name="vai" value="sim" checked>Sim, vou!</label>
@@ -165,7 +165,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
     <label class="f">Quantas pessoas, contando você? <small class="opt">(opcional)</small><input type="number" id="qtd" min="1" max="20" value="1" inputmode="numeric"></label>
     <label class="f" id="frBox"><span>Fralda que vai levar <b class="req">*</b></span><small class="hint">Ganhamos muitas fraldas RN e P, por isso estamos pedindo M e G. Mas fica a seu critério, o que você achar melhor 💕</small><select id="fr"><option value="">Escolha uma opção</option><option value="M">Fralda tamanho M</option><option value="G">Fralda tamanho G</option><option value="outro">Outro tamanho</option><option value="nao">Não vou levar fralda</option></select></label>
     <div class="chosen" id="chosen"></div>
-    <p class="note req-note"><b class="req">*</b> só o nome e a fralda são obrigatórios. Presente da lista e recado são opcionais.</p>
+    <p class="note req-note"><b class="req">*</b> só o nome e sobrenome e a fralda são obrigatórios. Presente da lista e recado são opcionais.</p>
     <label class="f">Recadinho para a Cecília <small class="opt">(opcional)</small><textarea id="msg" placeholder="Um carinho para a mamãe e a bebê"></textarea></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn" id="send" type="submit">Confirmar presença</button>
@@ -318,8 +318,10 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
     e.preventDefault();
     if (sending) return;
     const nome = $("nome").value.trim();
-    $("nome").closest("label").classList.toggle("miss", !nome);
-    if (!nome) { $("err").textContent = "Escreva seu nome para confirmar."; $("nome").focus(); return; }
+    const temSobrenome = nome.split(/\s+/).filter(w => w.length > 1).length >= 2;
+    $("nome").closest("label").classList.toggle("miss", !temSobrenome);
+    if (!nome) { $("err").textContent = "Escreva seu nome e sobrenome para confirmar."; $("nome").focus(); return; }
+    if (!temSobrenome) { $("err").textContent = "Coloque também o sobrenome, por favor (ex.: Maria Souza). Assim não confundimos nomes iguais 💕"; $("nome").focus(); return; }
     $("frBox").classList.toggle("miss", vai() && !$("fr").value);
     if (vai() && !$("fr").value) { $("err").textContent = "Escolha uma opção de fralda (M, G, outro tamanho ou \"Não vou levar fralda\")."; $("fr").focus(); return; }
     const fr = $("fr").value, n = Math.max(1, Math.min(20, parseInt($("qtd").value, 10) || 1));
