@@ -324,16 +324,13 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
     if (vai() && !$("fr").value) { $("err").textContent = "Escolha a fralda: tamanho M, tamanho G ou \"Não vou levar fralda\"."; $("fr").focus(); return; }
     const fr = $("fr").value, n = Math.max(1, Math.min(20, parseInt($("qtd").value, 10) || 1));
     const gifts = [...sel].map(id => LABEL[id]);
-    const data = {
-      _subject: vai() ? `Chá da Cecília: ${nome} confirmou presença` : `Chá da Cecília: ${nome} não poderá ir`,
-      _template: "table",
-      "Nome": nome,
-      "Vai ao chá?": vai() ? "Sim" : "Não",
-      "Quantas pessoas": vai() ? String(n) : "-",
-      "Fralda": fr === "M" || fr === "G" ? `Tamanho ${fr} + mimo` : fr === "nao" ? "Não vai levar fralda" : "Não informou",
-      "Presente da lista": gifts.length ? gifts.join(", ") : "Nenhum",
-      "Recado": $("msg").value.trim() || "-"
-    };
+    const linha = vai()
+      ? `${nome} confirmou presença — ${n} ${n > 1 ? "pessoas" : "pessoa"}`
+      : `${nome} não poderá ir`;
+    const data = { _subject: linha, _template: "box", "Confirmação": linha };
+    if (vai() && (fr === "M" || fr === "G")) data["Fralda"] = `Tamanho ${fr}`;
+    if (gifts.length) data["Presente da lista"] = gifts.join(", ");
+    if ($("msg").value.trim()) data["Recado"] = $("msg").value.trim();
     sending = true; $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Enviando…";
     try {
       const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
