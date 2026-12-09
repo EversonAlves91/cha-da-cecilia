@@ -229,6 +229,8 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 {
   /* E-mail que recebe as confirmações (via FormSubmit). */
   const EMAIL = "eversonengcivil@gmail.com";
+  /* Automação (Google Apps Script): grava a lista de presença, risca o presente e manda o e-mail. */
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynEeDgPw7xvZYyxGgHqNrBjT5S0gT8MmhgpxnwjWSK8Tr_AjcVB76iq2ZF3tuO3MbLqw/exec";
   /* Planilha da lista: coluna B = presente, coluna C = quem vai dar. Item com nome aparece riscado. */
   const SHEET = "1mo6YZmNFOFcbpl8TZ83DCPUkA1O23_SGEPK2eZv8BRE";
   const GIFT_URL = "";
@@ -336,9 +338,19 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
     if ($("msg").value.trim()) data["Recado"] = $("msg").value.trim();
     sending = true; $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Enviando…";
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error(String(j.message || "falha"));
+      let ok = false;
+      try {
+        const payload = { nome, vai: vai(), pessoas: n, fralda: data["Fralda"] || (vai() && fr === "nao" ? "Não vai levar" : ""), presentes: gifts, recado: $("msg").value.trim() };
+        const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const j = await r.json().catch(() => ({}));
+        ok = j && j.ok === true;
+      } catch (e) {}
+      if (!ok) {
+        const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === "false") throw new Error(String(j.message || "falha"));
+      }
+      setTimeout(loadSheet, 2500);
       if (gifts.length) { mineSent = [...new Set([...mineSent, ...sel])]; try { localStorage.setItem("cecilia-presentes", JSON.stringify(mineSent)); } catch (e) {} sel.clear(); render(); }
       const d = { nome, vai: vai(), n };
       try { localStorage.setItem("cecilia-rsvp", JSON.stringify(d)); } catch (e) {}
