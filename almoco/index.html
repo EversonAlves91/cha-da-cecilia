@@ -150,6 +150,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .gift{font-size:12px;color:var(--soft);margin-top:16px!important;line-height:1.7}
 .gift span{font:400 24px/1.1 var(--script2);color:var(--title);letter-spacing:0;text-transform:none}
 .deco{position:absolute!important;z-index:3!important;pointer-events:none}
+#acBox[hidden]{display:none}
 </style>
 <section class="card" id="confirmar" aria-labelledby="t-rsvp">
   <h2 id="t-rsvp">Confirme sua presença</h2>
@@ -163,6 +164,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
       <label><input type="radio" name="vai" value="nao">Não poderei ir</label>
     </fieldset>
     <label class="f">Quantas pessoas, contando você? <small class="opt">(opcional)</small><input type="number" id="qtd" min="1" max="20" value="1" inputmode="numeric"></label>
+    <label class="f" id="acBox" hidden><span>Quem vem com você? <b class="req">*</b></span><small class="hint">Escreva o nome de cada pessoa. Assim, se alguém da sua casa também confirmar, não contamos ninguém duas vezes 💕</small><input type="text" id="acomp" autocapitalize="words" placeholder="Ex.: João Souza e Ana Souza"></label>
     <label class="f" id="frBox"><span>Fralda que vai levar <b class="req">*</b></span><small class="hint">Ganhamos muitas fraldas RN e P, por isso estamos pedindo M e G. Mas fica a seu critério, o que você achar melhor 💕</small><select id="fr"><option value="">Escolha uma opção</option><option value="M">Fralda tamanho M</option><option value="G">Fralda tamanho G</option><option value="outro">Outro tamanho</option><option value="nao">Não vou levar fralda</option></select></label>
     <div class="chosen" id="chosen"></div>
     <p class="note req-note"><b class="req">*</b> só o nome e sobrenome e a fralda são obrigatórios. Presente da lista e recado são opcionais.</p>
@@ -296,7 +298,11 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
   setInterval(loadSheet, 60000);
 
   const vai = () => document.querySelector("input[name=vai]:checked").value === "sim";
-  $("f").addEventListener("change", () => { $("qtd").disabled = !vai(); $("fr").disabled = !vai(); document.querySelectorAll(".miss").forEach(x => x.classList.remove("miss")); if ($("err").textContent && !/internet|ativar/.test($("err").textContent)) $("err").textContent = ""; });
+  const qtdN = () => Math.max(1, Math.min(20, parseInt($("qtd").value, 10) || 1));
+  const acSync = () => { const on = vai() && qtdN() > 1; $("acBox").hidden = !on; $("acomp").disabled = !on; if (!on) $("acBox").classList.remove("miss"); };
+  $("qtd").addEventListener("input", acSync);
+  $("acomp").addEventListener("input", () => { if ($("acomp").value.trim()) { $("acBox").classList.remove("miss"); if (/quem vem/.test($("err").textContent)) $("err").textContent = ""; } });
+  $("f").addEventListener("change", () => { $("qtd").disabled = !vai(); $("fr").disabled = !vai(); acSync(); document.querySelectorAll(".miss").forEach(x => x.classList.remove("miss")); if ($("err").textContent && !/internet|ativar/.test($("err").textContent)) $("err").textContent = ""; });
   const showDone = (d, fresh) => {
     const sim = d.vai;
     $("okH").textContent = sim ? "Presença confirmada!" : "Obrigada pelo carinho!";
@@ -326,21 +332,26 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
     if (!temSobrenome) { $("err").textContent = "Coloque também o sobrenome, por favor (ex.: Maria Souza). Assim não confundimos nomes iguais 💕"; $("nome").focus(); return; }
     $("frBox").classList.toggle("miss", vai() && !$("fr").value);
     if (vai() && !$("fr").value) { $("err").textContent = "Escolha uma opção de fralda (M, G, outro tamanho ou \"Não vou levar fralda\")."; $("fr").focus(); return; }
-    const fr = $("fr").value, n = Math.max(1, Math.min(20, parseInt($("qtd").value, 10) || 1));
+    const fr = $("fr").value, n = qtdN();
+    const acomp = vai() && n > 1 ? $("acomp").value.trim().replace(/\s+/g, " ") : "";
+    $("acBox").classList.toggle("miss", vai() && n > 1 && !acomp);
+    if (vai() && n > 1 && !acomp) { $("err").textContent = "Escreva o nome de quem vem com você (ou mude a quantidade para 1)."; $("acomp").focus(); return; }
+    const nomeReg = acomp ? `${nome} (+ ${acomp})` : nome;
     const gifts = [...sel].map(id => LABEL[id]);
     const linha = vai()
-      ? `${nome} confirmou presença — ${n} ${n > 1 ? "pessoas" : "pessoa"}`
+      ? `${nomeReg} confirmou presença — ${n} ${n > 1 ? "pessoas" : "pessoa"}`
       : `${nome} não poderá ir`;
     const data = { _subject: linha, _template: "box", "Confirmação": linha };
     if (vai() && (fr === "M" || fr === "G")) data["Fralda"] = `Tamanho ${fr}`;
     if (vai() && fr === "outro") data["Fralda"] = "Outro tamanho";
+    if (acomp) data["Quem vem junto"] = acomp;
     if (gifts.length) data["Presente da lista"] = gifts.join(", ");
     if ($("msg").value.trim()) data["Recado"] = $("msg").value.trim();
     sending = true; $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Enviando…";
     try {
       let ok = false;
       try {
-        const payload = { nome, vai: vai(), pessoas: n, fralda: data["Fralda"] || (vai() && fr === "nao" ? "Não vai levar" : ""), presentes: gifts, recado: $("msg").value.trim() };
+        const payload = { nome: nomeReg, acompanhantes: acomp, vai: vai(), pessoas: n, fralda: data["Fralda"] || (vai() && fr === "nao" ? "Não vai levar" : ""), presentes: gifts, recado: $("msg").value.trim() };
         const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const j = await r.json().catch(() => ({}));
         ok = j && j.ok === true;
@@ -366,7 +377,7 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
   });
   $("again").addEventListener("click", () => {
     try { localStorage.removeItem("cecilia-rsvp"); } catch (e) {}
-    $("f").reset(); $("qtd").disabled = false; $("fr").disabled = false; $("send").disabled = false; $("ok").hidden = true; $("f").hidden = false;
+    $("f").reset(); $("qtd").disabled = false; $("fr").disabled = false; acSync(); $("send").disabled = false; $("ok").hidden = true; $("f").hidden = false;
     $("topBtn").textContent = "Confirmar presença"; $("topBtn").classList.remove("done"); $("nome").focus();
   });
   if (/^https:\/\//.test(GIFT_URL)) { $("online").href = GIFT_URL; $("online").style.display = "flex"; }
