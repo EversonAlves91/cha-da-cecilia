@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Chá de bebê da Cecília">
 <meta property="og:url" content="https://eversonalves91.github.io/cha-da-cecilia/almoco/">
 <meta property="og:title" content="Chá de bebê da Cecília 💕">
-<meta property="og:description" content="Almoço no sábado, 16 de janeiro, às 13h, na Chácara em Suzano. Toque para ver o convite e confirmar sua presença até 20/12.">
+<meta property="og:description" content="Almoço no sábado, 16 de janeiro, das 13h às 19h, na Chácara em Suzano. Toque para ver o convite e confirmar sua presença até 20/12.">
 <meta property="og:image" content="https://eversonalves91.github.io/cha-da-cecilia/preview-13h.jpg">
 <meta property="og:image:secure_url" content="https://eversonalves91.github.io/cha-da-cecilia/preview-13h.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Convite do chá de bebê da Cecília: xadrez rosa, renda vermelha e flores">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Sábado, 16 de janeiro, às 13h, na Chácara em Suzano. Confirme sua presença até 20/12.">
+<meta name="description" content="Sábado, 16 de janeiro, das 13h às 19h, na Chácara em Suzano. Confirme sua presença até 20/12.">
 <meta name="claude:search" content="Convite digital de chá de bebê em xadrez rosa estilo piquenique, com moldura oval rendada em vermelho, um buquê de peônia, rosas e florzinhas vermelhas e o nome em letra cursiva. Mostra data, endereço com mapa, confirmação de presença pelo WhatsApp e lista de presentes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Sacramento&display=swap">
@@ -92,7 +92,7 @@ svg{display:block}
     <p class="intro">Entre flores, risadas e um almoço gostoso, vamos celebrar a chegada da nossa Cecília. Sua presença vai deixar esse dia ainda mais doce.</p>
     <div class="when">
       <p class="caps mon">Janeiro</p>
-      <div class="row"><span class="caps">Sábado</span><b>16</b><span class="caps">Às 13:00</span></div>
+      <div class="row"><span class="caps">Sábado</span><b>16</b><span class="caps">13h às 19h</span></div>
       <p class="caps yr">2027</p>
     </div>
     <p class="caps gift">Sugestão de presente<br><span>fralda + mimo</span></p>
@@ -105,7 +105,7 @@ svg{display:block}
       <a class="btn ghost" href="#presentes">Presentes</a>
       <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Rua+Joaquim+Caetano+Monteiro%2C+352%2C+Suzano+-+SP" target="_blank" rel="noopener">Como chegar</a>
     </div>
-    <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ch%C3%A1+de+beb%C3%AA+da+Cec%C3%ADlia&dates=20270116T130000/20270116T170000&ctz=America/Sao_Paulo&location=Rua+Joaquim+Caetano+Monteiro%2C+352%2C+Suzano+-+SP" target="_blank" rel="noopener">Salvar na agenda</a>
+    <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ch%C3%A1+de+beb%C3%AA+da+Cec%C3%ADlia&dates=20270116T130000/20270116T190000&ctz=America/Sao_Paulo&location=Rua+Joaquim+Caetano+Monteiro%2C+352%2C+Suzano+-+SP" target="_blank" rel="noopener">Salvar na agenda</a>
   </div>
 </section>
 
@@ -307,13 +307,13 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
     const sim = d.vai;
     $("okH").textContent = sim ? "Presença confirmada!" : "Obrigada pelo carinho!";
     $("okTxt").textContent = sim
-      ? `${d.nome}${d.n > 1 ? ` · ${d.n} pessoas` : ""}. Até dia 16 de janeiro, às 13h! 💕`
+      ? `${d.nome}${d.n > 1 ? ` · ${d.n} pessoas` : ""}. Até dia 16 de janeiro, das 13h às 19h! 💕`
       : `${d.nome}, recebemos seu recado. Vamos sentir sua falta! 💕`;
     $("f").hidden = true; $("ok").hidden = false;
     $("topBtn").textContent = sim ? "Presença confirmada ✓" : "Resposta enviada ✓"; $("topBtn").classList.add("done");
     if (fresh) {
       $("mT").textContent = sim ? "Presença confirmada!" : "Resposta enviada!";
-      $("mTxt").textContent = sim ? `Obrigada, ${d.nome}! Esperamos você no dia 16 de janeiro, às 13h.` : `Obrigada, ${d.nome}! Recebemos seu recado com muito carinho.`;
+      $("mTxt").textContent = sim ? `Obrigada, ${d.nome}! Esperamos você no dia 16 de janeiro, das 13h às 19h.` : `Obrigada, ${d.nome}! Recebemos seu recado com muito carinho.`;
       $("modal").hidden = false; $("mClose").focus();
     }
   };
